@@ -1,0 +1,5 @@
+export type { PickupPoint, Registry, RegistrySource } from './types'
+export { parseRegistry, RegistryFormatError } from './parseRegistry'
+export { createJsonRegistrySource, RegistryLoadError } from './jsonSource'
+export { searchPickupPoints, normalize } from './search'
+export { confirmPickupPoint, normalizeCode, type ConfirmationResult } from './confirm'

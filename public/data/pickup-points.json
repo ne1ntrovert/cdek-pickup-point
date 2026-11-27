@@ -1,0 +1,19 @@
+{
+  "source": "https://www.cdek.ru/ru/offices/",
+  "checkedAt": "2026-11-28",
+  "points": [
+    { "code": "MSK2580", "city": "Москва", "address": "Украинский бульвар, 8с1", "available": true },
+    { "code": "MSK526", "city": "Москва", "address": "улица Москворечье, 31к1", "available": true },
+    { "code": "MSK233", "city": "Москва", "address": "Новочеркасский бульвар, 47", "available": true },
+    { "code": "MSK30", "city": "Москва", "address": "Каширское шоссе, 26к3", "available": false },
+    { "code": "MSK2603", "city": "Москва", "address": "Кировоградская улица, 9к1", "available": true },
+    { "code": "MSK954", "city": "Москва", "address": "улица Римского-Корсакова, 11к3", "available": true },
+    { "code": "SPB42", "city": "Санкт-Петербург", "address": "Выборгское шоссе, 22", "available": true },
+    { "code": "SPB181", "city": "Санкт-Петербург", "address": "Народная улица, 5к2", "available": true },
+    { "code": "SPB944", "city": "Санкт-Петербург", "address": "Муринская дорога, 12к2", "available": false },
+    { "code": "SPB210", "city": "Санкт-Петербург", "address": "Наличная улица, 48к1", "available": true },
+    { "code": "SPB1211", "city": "Санкт-Петербург", "address": "улица Шостаковича, 3к1", "available": true },
+    { "code": "SPB96", "city": "Санкт-Петербург", "address": "улица Савушкина, 143к1", "available": true },
+    { "code": "SPB101", "city": "Санкт-Петербург", "address": "проспект Просвещения, 20/25", "available": false }
+  ]
+}
