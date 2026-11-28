@@ -9,6 +9,7 @@ export const registry: Registry = {
     { code: 'MSK2603', city: 'Москва', address: 'Кировоградская улица, 9к1', available: true },
     { code: 'SPB181', city: 'Санкт-Петербург', address: 'Народная улица, 5к2', available: true },
     { code: 'SPB101', city: 'Санкт-Петербург', address: 'проспект Просвещения, 20/25', available: false },
+    { code: 'KMN1', city: 'Каменка', region: 'Тверская область', address: 'ул. Ленина, 17, корп. 2', available: true },
     { code: 'SPB96', city: 'Санкт-Петербург', address: 'улица Савушкина, 143к1', available: true },
   ],
 }

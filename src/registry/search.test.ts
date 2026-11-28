@@ -34,6 +34,33 @@ describe('searchPickupPoints', () => {
     expect(codes('Москва')).not.toContain('MSK30')
   })
 
+  it('понимает сокращения в адресах', () => {
+    expect(codes('улица Ленина')).toEqual(['KMN1'])
+    expect(codes('ул. Ленина')).toEqual(['KMN1'])
+  })
+
+  it('ищет номер дома с начала, а не по любой цифре', () => {
+    expect(codes('Ленина 17')).toEqual(['KMN1'])
+    expect(codes('Ленина 7')).toEqual([])
+    expect(codes('Ленина 2')).toEqual(['KMN1'])
+  })
+
+  it('находит пункты по региону', () => {
+    expect(codes('Тверская область')).toEqual(['KMN1'])
+  })
+
+  it('ставит точное совпадение кода и города выше остальных', () => {
+    const points = [
+      { code: 'MSK302', city: 'Москва', address: 'Варшавское ш., 26', available: true },
+      { code: 'BEL1', city: 'Белокаменка', address: 'ул. Мира, 2', available: true },
+      { code: 'MSK30', city: 'Москва', address: 'ш. Каширское, 26к3', available: true },
+      { code: 'KMN2', city: 'Каменка', address: 'ул. Мира, 5', available: true },
+    ]
+    const found = (query: string) => searchPickupPoints(points, query).map((point) => point.code)
+    expect(found('msk30')).toEqual(['MSK30', 'MSK302'])
+    expect(found('каменка')).toEqual(['KMN2', 'BEL1'])
+  })
+
   it('возвращает пустой список для пустого запроса', () => {
     expect(codes('')).toEqual([])
     expect(codes('    ')).toEqual([])

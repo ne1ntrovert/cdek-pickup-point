@@ -1,3 +1,4 @@
+import { formatPlace } from '../format'
 import type { PickupPoint } from '../registry'
 
 interface PointListProps {
@@ -24,7 +25,7 @@ export function PointList({ points, selectedCode, onSelect }: PointListProps) {
             <span className="point__body">
               <span className="point__address">{point.address}</span>
               <span className="point__meta">
-                {point.city} · <span className="point__code">{point.code}</span>
+                {formatPlace(point)} · <span className="point__code">{point.code}</span>
               </span>
             </span>
           </label>

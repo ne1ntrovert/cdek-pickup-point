@@ -1,6 +1,8 @@
 export interface PickupPoint {
   code: string
   city: string
+  /** Регион. Не указан, если совпадает с городом. */
+  region?: string
   address: string
   available: boolean
 }

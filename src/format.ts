@@ -10,6 +10,10 @@ export function formatCheckedAt(value: string): string {
   return Number.isNaN(date.getTime()) ? value : dateFormatter.format(date)
 }
 
+export function formatPlace(point: { city: string; region?: string }): string {
+  return point.region ? `${point.city}, ${point.region}` : point.city
+}
+
 export function pluralizePoints(count: number): string {
   const mod10 = count % 10
   const mod100 = count % 100

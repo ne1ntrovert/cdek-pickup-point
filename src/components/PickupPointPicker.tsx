@@ -5,7 +5,7 @@ import {
   type ConfirmationResult,
   type Registry,
 } from '../registry'
-import { pluralizePoints } from '../format'
+import { formatPlace, pluralizePoints } from '../format'
 import { PointList } from './PointList'
 
 interface PickupPointPickerProps {
@@ -17,6 +17,9 @@ const failureText: Record<'unknown' | 'unavailable', string> = {
   unavailable: 'Этот пункт сейчас не выдаёт заказы. Выберите другой.',
 }
 
+/** Больше пунктов за раз не показываем: в крупных городах их сотни. */
+const VISIBLE_LIMIT = 50
+
 export function PickupPointPicker({ registry }: PickupPointPickerProps) {
   const inputId = useId()
   const [query, setQuery] = useState('')
@@ -24,8 +27,9 @@ export function PickupPointPicker({ registry }: PickupPointPickerProps) {
   const [result, setResult] = useState<ConfirmationResult | null>(null)
 
   const matches = useMemo(() => searchPickupPoints(registry.points, query), [registry, query])
+  const visible = useMemo(() => matches.slice(0, VISIBLE_LIMIT), [matches])
   const hasQuery = query.trim() !== ''
-  const canConfirm = selectedCode !== null && matches.some((point) => point.code === selectedCode)
+  const canConfirm = selectedCode !== null && visible.some((point) => point.code === selectedCode)
 
   function handleQueryChange(value: string) {
     setQuery(value)
@@ -65,11 +69,17 @@ export function PickupPointPicker({ registry }: PickupPointPickerProps) {
       <div className="picker__results" aria-live="polite">
         {!hasQuery && <p className="hint">Начните вводить, чтобы увидеть пункты выдачи.</p>}
         {hasQuery && matches.length === 0 && <p className="empty">Пункты выдачи не найдены</p>}
-        {matches.length > 0 && <p className="hint">Найдено {pluralizePoints(matches.length)}</p>}
+        {matches.length > 0 && (
+          <p className="hint">
+            Найдено {pluralizePoints(matches.length)}
+            {matches.length > visible.length &&
+              `. Показаны первые ${visible.length}, уточните адрес или введите код.`}
+          </p>
+        )}
       </div>
 
       {matches.length > 0 && (
-        <PointList points={matches} selectedCode={selectedCode} onSelect={handleSelect} />
+        <PointList points={visible} selectedCode={selectedCode} onSelect={handleSelect} />
       )}
 
       <div className="picker__actions">
@@ -86,7 +96,7 @@ export function PickupPointPicker({ registry }: PickupPointPickerProps) {
             <dd className="point__code">{result.point.code}</dd>
             <dt>Адрес</dt>
             <dd>
-              {result.point.city}, {result.point.address}
+              {formatPlace(result.point)}, {result.point.address}
             </dd>
           </dl>
         </section>

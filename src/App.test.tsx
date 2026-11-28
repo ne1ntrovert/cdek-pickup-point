@@ -55,6 +55,28 @@ describe('App', () => {
     expect(screen.queryByText(/Каширское/)).not.toBeInTheDocument()
   })
 
+  it('показывает регион, если он отличается от города', async () => {
+    const { user, input } = await renderReady()
+    await user.type(input, 'Каменка')
+    expect(screen.getByText(/Каменка, Тверская область/)).toBeInTheDocument()
+  })
+
+  it('показывает только первые 50 пунктов и просит уточнить запрос', async () => {
+    const user = userEvent.setup()
+    const points = Array.from({ length: 60 }, (_, index) => ({
+      code: `MSK${index + 1}`,
+      city: 'Москва',
+      address: `ул. Тестовая, ${index + 1}`,
+      available: true,
+    }))
+    render(<App source={staticSource({ ...registry, points })} />)
+    const input = await screen.findByLabelText('Город, адрес или код пункта')
+
+    await user.type(input, 'Москва')
+    expect(screen.getAllByRole('radio')).toHaveLength(50)
+    expect(screen.getByText(/Найдено 60 пунктов\. Показаны первые 50/)).toBeInTheDocument()
+  })
+
   it('сообщает о пустой выдаче и блокирует подтверждение', async () => {
     const { user, input, confirm } = await renderReady()
     await user.type(input, 'Тверская улица, 7')

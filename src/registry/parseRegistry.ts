@@ -19,6 +19,10 @@ function readString(record: Record<string, unknown>, key: string, index: number)
   return value.trim()
 }
 
+function optionalString(value: unknown): string | null {
+  return typeof value === 'string' && value.trim() !== '' ? value.trim() : null
+}
+
 function parsePoint(raw: unknown, index: number): PickupPoint {
   if (!isRecord(raw)) {
     throw new RegistryFormatError(`Пункт #${index + 1}: ожидается объект`)
@@ -26,16 +30,14 @@ function parsePoint(raw: unknown, index: number): PickupPoint {
   if (typeof raw.available !== 'boolean') {
     throw new RegistryFormatError(`Пункт #${index + 1}: поле «available» должно быть true или false`)
   }
+  const region = optionalString(raw.region)
   return {
     code: readString(raw, 'code', index),
     city: readString(raw, 'city', index),
+    ...(region ? { region } : {}),
     address: readString(raw, 'address', index),
     available: raw.available,
   }
-}
-
-function optionalString(value: unknown): string | null {
-  return typeof value === 'string' && value.trim() !== '' ? value.trim() : null
 }
 
 /**
